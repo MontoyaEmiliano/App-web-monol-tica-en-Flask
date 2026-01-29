@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .container { max-width: 1200px; margin: 30px auto; }
+    h1 { color: #dc2626; text-align: center; margin-bottom: 30px; }
+    .btn { display: inline-block; padding: 10px 20px; background: #dc2626; color: #fff; text-decoration: none; border-radius: 6px; margin: 5px; font-weight: bold; }
+    .btn:hover { background: #b91c1c; }
+    .search-form { background: #1a1a1a; padding: 20px; border-radius: 8px; margin: 20px 0; display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-form input, .search-form select { padding: 10px; background: #2a2a2a; border: 2px solid #333; border-radius: 6px; color: #fff; flex: 1; min-width: 150px; }
+    .search-form button { padding: 10px 20px; background: #dc2626; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold; }
+    .search-form button:hover { background: #b91c1c; }
+    .search-form a { padding: 10px 20px; background: #2a2a2a; border-radius: 6px; color: #fff; text-decoration: none; }
+    table { width: 100%; background: #1a1a1a; border-radius: 8px; overflow: hidden; margin: 20px 0; }
+    thead { background: #dc2626; }
+    th { padding: 15px; text-align: left; font-weight: bold; }
+    td { padding: 15px; border-bottom: 1px solid #2a2a2a; }
+    tr:hover { background: #2a2a2a; }
+    .btn-edit { background: #2a2a2a; padding: 8px 15px; }
+    .btn-edit:hover { background: #404040; }
+    .btn-delete { background: #991b1b; padding: 8px 15px; }
+    .btn-delete:hover { background: #dc2626; }
+    .pagination { display: flex; justify-content: center; gap: 15px; margin-top: 20px; align-items: center; }
+    .pagination a { padding: 10px 20px; background: #1a1a1a; color: #fff; text-decoration: none; border-radius: 6px; }
+    .pagination a:hover { background: #dc2626; }
+    .pagination .disabled { opacity: 0.3; cursor: not-allowed; }
+</style>
+
+<div class="container">
+    <h1>Lista de Productos</h1>
+    
+    <a href="/menu" class="btn">← Volver al Menú</a>
+    <a href="/productos/nuevo" class="btn">+ Nuevo Producto</a>
+    
+    <form method="GET" action="/productos" class="search-form">
+        <input type="text" name="buscar" placeholder="Buscar por nombre..." value="{{ buscar }}">
+        <select name="filtro_activo">
+            <option value="todos" {% if filtro_activo == "todos" %}selected{% endif %}>Todos</option>
+            <option value="activo" {% if filtro_activo == "activo" %}selected{% endif %}>Activos</option>
+            <option value="inactivo" {% if filtro_activo == "inactivo" %}selected{% endif %}>Inactivos</option>
+        </select>
+        <button type="submit">Buscar</button>
+        <a href="/productos">Limpiar</a>
+    </form>
+    
+    {% if productos %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>{{ producto.nombre }}</td>
+                <td>${{ "%.2f"|format(producto.precio) }}</td>
+                <td>{{ producto.stock }}</td>
+                <td>{{ "Sí" if producto.activo else "No" }}</td>
+                <td>
+                    <a href="/productos/{{ producto.id }}/editar" class="btn btn-edit">Editar</a>
+                    <a href="/productos/{{ producto.id }}/eliminar" class="btn btn-delete">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if total_paginas > 1 %}
+    <div class="pagination">
+        {% if pagina > 1 %}
+            <a href="?pagina={{ pagina - 1 }}&buscar={{ buscar }}&filtro_activo={{ filtro_activo }}">← Anterior</a>
+        {% else %}
+            <span class="disabled">← Anterior</span>
+        {% endif %}
+        
+        <span>Página {{ pagina }} de {{ total_paginas }}</span>
+        
+        {% if pagina < total_paginas %}
+            <a href="?pagina={{ pagina + 1 }}&buscar={{ buscar }}&filtro_activo={{ filtro_activo }}">Siguiente →</a>
+        {% else %}
+            <span class="disabled">Siguiente →</span>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    {% else %}
+    <p style="text-align: center; margin-top: 40px; color: #999;">No hay productos registrados</p>
+    {% endif %}
+</div>
+{% endblock %}
