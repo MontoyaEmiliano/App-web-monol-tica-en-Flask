@@ -24,6 +24,15 @@ def init_db():
     conn.commit()
     conn.close()
 
+    #agregar un nuevo campo 'categoria' a la tabla productos 
+    conn = get_db()
+    conn.execute("""
+        ALTER TABLE productos ADD COLUMN categoria TEXT DEFAULT 'General';
+    """)
+    conn.commit()
+    conn.close()
+
+
 if __name__ == "__main__":
     init_db()
     print("Base de datos Productos Creada con exito:", DB_PATH)

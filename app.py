@@ -49,7 +49,7 @@ def listar_productos():
     buscar = request.args.get("buscar", "").strip()
     filtro_activo = request.args.get("filtro_activo", "todos")
     pagina = request.args.get("pagina", 1, type=int)
-    por_pagina = 3
+    por_pagina = 5
     offset = (pagina - 1) * por_pagina
     conn = get_db()
     query = "SELECT * FROM productos WHERE 1=1"
@@ -96,6 +96,7 @@ def crear_producto():
         nombre = request.form["nombre"].strip()
         precio = request.form["precio"]
         stock = request.form["stock"]
+        categoria = request.form["categoria"].strip()
         activo = request.form.get("activo")
 
         try:
@@ -110,8 +111,8 @@ def crear_producto():
         activo = 1 if activo == "on" else 0
         conn = get_db()
         conn.execute(
-            "INSERT INTO productos (nombre, precio, stock, activo) VALUES (?, ?, ?, ?)",
-            (nombre, precio, stock, activo),
+            "INSERT INTO productos (nombre, precio, stock, categoria, activo) VALUES (?, ?, ?, ?, ?)",
+            (nombre, precio, stock, categoria, activo),
         )
         conn.commit()
         conn.close()
@@ -137,6 +138,7 @@ def editar_producto(id):
         nombre = request.form["nombre"].strip()
         precio = request.form["precio"]
         stock = request.form["stock"]
+        categoria = request.form["categoria"].strip()
         activo = request.form.get("activo")
 
         try:
@@ -156,8 +158,8 @@ def editar_producto(id):
         activo = 1 if activo == "on" else 0
 
         conn.execute(
-            "UPDATE productos SET nombre = ?, precio = ?, stock = ?, activo = ? WHERE id = ?",
-            (nombre, precio, stock, activo, id),
+            "UPDATE productos SET nombre = ?, precio = ?, stock = ?, categoria = ?, activo = ? WHERE id = ?",
+            (nombre, precio, stock, categoria, activo, id),
         )
         
         conn.commit()
@@ -187,11 +189,7 @@ def eliminar_producto(id):
     
     flash("Producto eliminado con éxito")
     return redirect(url_for("listar_productos"))
-    
-
-            
 
 
 if __name__ == "__main__":
     app.run(debug=True)
-

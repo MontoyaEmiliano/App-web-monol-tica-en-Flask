@@ -27,6 +27,9 @@
         <label>Stock</label>
         <input type="number" name="stock" value="{{ producto.stock if producto else '' }}" required>
         
+        <label>Categoría</label>
+        <input type="text" name="categoria" value="{{ producto.categoria if producto else '' }}" required>
+
         <label>
             <input type="checkbox" name="activo" {{ 'checked' if not producto or producto.activo else '' }}>
             Producto activo

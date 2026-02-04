@@ -52,6 +52,7 @@
                 <th>Precio</th>
                 <th>Stock</th>
                 <th>Activo</th>
+                <th>Categoria</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -63,6 +64,7 @@
                 <td>${{ "%.2f"|format(producto.precio) }}</td>
                 <td>{{ producto.stock }}</td>
                 <td>{{ "Sí" if producto.activo else "No" }}</td>
+                <td>{{ producto.categoria }}</td>
                 <td>
                     <a href="/productos/{{ producto.id }}/editar" class="btn btn-edit">Editar</a>
                     <a href="/productos/{{ producto.id }}/eliminar" class="btn btn-delete">Eliminar</a>
